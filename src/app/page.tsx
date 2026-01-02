@@ -1,65 +1,273 @@
-import Image from "next/image";
+"use client";
+import { Heading } from "@/components/atoms/Heading";
+import { Text } from "@/components/atoms/Text";
+import { Button } from "@/components/atoms/Button";
+import NumberStatsCard from "@/components/molecules/NumberStatsCard";
+import OurPartners from "@/components/organisms/OurPartners";
+import Three3dImageCard from "@/components/molecules/Three3dImageCard";
+import PortfolioCards from "@/components/molecules/PortfolioCards";
+import PortfolioSection from "@/components/organisms/PortfolioSection";
+import PortfolioCTABanner from "@/components/organisms/PortfolioCTABanner";
+import { StackedCutImages } from "@/components/atoms/StackedCutImages";
 
-export default function Home() {
+export default function HeroSection() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="bg-black">
+      <section className=" h-[75vh] w-full overflow-hidden bg-[#000]">
+        <div className="container overflow-hidden h-full relative mx-auto">
+        
+          <div className="relative z-10 flex h-full w-full items-center">
+            <div className="container flex justify-between gap-12  mx-auto w-full px-6">
+              <div className="max-w-lg text-left text-white">
+                {/* Headings */}
+                <Heading as="h1" className=" max-w-md  font-bold">
+                  Building <br /> Digital Experiences That Drive Results
+                </Heading>
+
+                <Heading as="h3" className="mt-4  text-gray-200">
+                  Web, Mobile & Brand <br /> Experiences Built for Growth
+                </Heading>
+
+                {/* Description */}
+                <Text className="mt-6 text-white">
+                  Makemybrandlabs partners with forward-thinking brands to create digital products that engage users, strengthen identity, and accelerate growth.
+                </Text>
+
+                {/* Actions */}
+                <div className="mt-12 flex items-center gap-4">
+                  <Button >Explore Portfolio</Button>
+                  <Button variant="secondary">Get in Touch</Button>
+                </div>
+              </div>
+
+              <div className="relative w-[40vw] h-[420px] hidden lg:block">
+                {/* BACK IMAGE */}
+                <StackedCutImages
+                  frontSrc="/images/homepage-1.png"
+                  backSrc="/images/homepage-2.png"
+                  size="lg"
+                />
+
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </section>
+
+      <section className="w-full ">
+        <div className="mx-auto container px-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <NumberStatsCard
+              title="120+"
+              description="PROJECTS DELIVERED"
+
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <NumberStatsCard
+              title="8+"
+              description="YEARS OF EXPERIENCE"
+
+            />
+
+            <NumberStatsCard
+              title="40+"
+              description="CLIENTS WORLDWIDE"
+
+            />
+
+            <NumberStatsCard
+              title="15+"
+              description="INDUSTRIES SERVED"
+
+            />
+
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <OurPartners />
+
+      <section className="w-full py-16">
+        <div className="mx-auto container px-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {instructionCards.map((card, index) => (
+              <Three3dImageCard
+                key={index}
+                imageSrc={card.imageSrc}
+                imageAlt={card.title}
+                title={card.title}
+                description={card.description}
+                buttonLabel={card.buttonLabel}
+                onButtonClick={card.onClick}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      <PortfolioSection />
+
+      <PortfolioCTABanner />
+
+
+    </main>
   );
 }
+
+
+const instructionCards = [
+  {
+    imageSrc: "/images/cards-images/instruction (1).png",
+    title: "Web Applications",
+    description:
+      "We design and build web platforms that are scalable, robust, and user-friendly. Every project delivers measurable results and seamless digital experiences.",
+    buttonLabel: "Explore Web Apps",
+    onClick: () => {
+      console.log("Explore Web Apps");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/instruction (2).png",
+    title: "Mobile Apps",
+    description:
+      "We craft mobile applications for iOS and Android that engage users. Each app drives retention and business growth across every device and platform.",
+    buttonLabel: "Explore Mobile Apps",
+    onClick: () => {
+      console.log("Explore Mobile Apps");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/instruction (3).png",
+    title: "Branding / Presentation",
+    description:
+      "We create compelling brand identities and visual systems that strengthen presence. Every design communicates value and resonates with your audience.",
+    buttonLabel: "View Branding Work",
+    onClick: () => {
+      console.log("View Branding Work");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/instruction (4).png",
+    title: "Digital Strategy & UX",
+    description:
+      "We provide end-to-end strategy and UX design for every project. Our approach ensures products are intuitive, user-centric, and growth-focused.",
+    buttonLabel: "Learn About Strategy",
+    onClick: () => {
+      console.log("Learn About Strategy");
+    },
+  },
+];
+
+const portfolioCards = [
+  {
+    imageSrc: "/images/cards-images/portfolio/ledger.png",
+    title: "EdTech / Learning Technology",
+    description: "LEDGER",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View LEDGER");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/brandx.png",
+    title: "Lifestyle Mobile Experience",
+    description: "BRAND X",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View BRAND X");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/shopvista.png",
+    title: "E-Commerce Platform Redesign",
+    description: "SHOPVISTA",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View SHOPVISTA");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/medconnect.png",
+    title: "Healthcare Patient Portal",
+    description: "MEDCONNECT",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View MEDCONNECT");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/apexfinance.png",
+    title: "FinTech Investment Platform",
+    description: "APEX FINANCE",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View APEX FINANCE");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/innovatelabs.png",
+    title: "Corporate Brand Identity System",
+    description: "INNOVATE LABS",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View INNOVATE LABS");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/taskflow.png",
+    title: "SaaS Project Management Tool",
+    description: "TASKFLOW",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View TASKFLOW");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/collabhub.png",
+    title: "Digital Workspace Platform",
+    description: "COLLABHUB",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View COLLABHUB");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/technova.png",
+    title: "Cloud Infrastructure Dashboard",
+    description: "TECHNOVA",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View TECHNOVA");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/homescout.png",
+    title: "Real Estate Listing App",
+    description: "HOMESCOUT PRO",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View HOMESCOUT PRO");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/quickbite.png",
+    title: "Food Delivery Mobile App",
+    description: "QUICKBITE",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View QUICKBITE");
+    },
+  },
+  {
+    imageSrc: "/images/cards-images/portfolio/datavision.png",
+    title: "Business Intelligence Suite",
+    description: "DATAVISION",
+    buttonLabel: "View Project",
+    onClick: () => {
+      console.log("View DATAVISION");
+    },
+  },
+];
+
+

@@ -1,26 +1,98 @@
 @import "tailwindcss";
+/* =========================
+   Global Base Styles
+   ========================= */
+body {
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont,
+    Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans,
+    Helvetica Neue, sans-serif;
+  background-color: #09090e;
+  font-size: 14px;
+  color: #e4e7e7;
+}
 
+
+/* =========================
+   Web3Modal / Wallet UI Theme
+   Safe to customize
+   ========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* WalletConnect core */
+  --w3m-color-mix: #ffffff;
+  --w3m-accent: #6366f1; /* AlphaPad accent */
+  --w3m-default: #ffffff;
+
+  /* Modal background */
+  --wui-color-modal-bg-base: #121313;
+
+  /* Foreground text */
+  --wui-color-fg-100: #e4e7e7;
+  --wui-color-fg-125: #d0d5d5;
+  --wui-color-fg-150: #a8b1b1;
+  --wui-color-fg-200: #949e9e;
+
+  /* Background surfaces */
+  --wui-color-bg-100: #141414;
+  --wui-color-bg-125: #191a1a;
+  --wui-color-bg-150: #1e1f1f;
+  --wui-color-bg-200: #272a2a;
+
+  /* Status colors */
+  --wui-color-success-base-100: #26d962;
+  --wui-color-warning-base-100: #f3a13f;
+  --wui-color-error-base-100: #f25a67;
+
+  /* Wallet button */
+  --wui-wallet-button-bg-base: #191a1a;
+
+  /* Shadows */
+  --w3m-card-embedded-shadow-color: rgb(17 17 18 / 25%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 1px;
+  height: 1px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(7, 7, 7, 0.3); /* subtle */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;            /* closest to 2px */
+  scrollbar-color: rgba(109, 109, 109, 0.3) transparent;
+}
+
+/* IE / legacy Edge */
+/* IE / legacy Edge */
+body {
+  -ms-overflow-style: auto;
+}
+
+@keyframes partners-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-partners-scroll {
+  animation: partners-scroll 30s linear infinite;
+}
+
+.animate-partners-scroll:hover {
+  animation-play-state: paused;
 }
