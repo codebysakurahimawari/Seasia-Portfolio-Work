@@ -14,7 +14,7 @@ export const portfolioData = {
     { title: "ShopEase", description: "Online store with smooth checkout flow", imageSrc: "/images/portfolio-images/portfolio-img (5).jpg", buttonLabel: "View" },
     { title: "EduLearn", description: "Interactive online learning platform", imageSrc: "/images/portfolio-images/portfolio-img (6).jpg", buttonLabel: "View" },
     { title: "Event Horizon", description: "Event booking and management website", imageSrc: "/images/portfolio-images/portfolio-img (7).jpg", buttonLabel: "View" },
-    { title: "TravelMate", description: "Travel agency website with booking integration", imageSrc: "/images/portfolio-images/portfolio-img (8).jpg", buttonLabel: "View" },
+    { title: "TravelMate", description: "Travel agency website ", imageSrc: "/images/portfolio-images/portfolio-img (8).jpg", buttonLabel: "View" },
     { title: "FinTrack", description: "Finance tracking web application", imageSrc: "/images/portfolio-images/portfolio-img (9).jpg", buttonLabel: "View" },
     { title: "FoodieFun", description: "Restaurant and food delivery website", imageSrc: "/images/portfolio-images/portfolio-img (10).jpg", buttonLabel: "View" },
     { title: "HealthPlus", description: "Healthcare provider online portal", imageSrc: "/images/portfolio-images/portfolio-img (11).jpg", buttonLabel: "View" },
